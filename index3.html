@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salud - ICKW</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #bb1926, #bb1926);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 40px;
+            color: #bb1926;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        nav {
+            background-color: #bb1926;
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        nav li {
+            margin: 0 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .section {
+            background-color: white;
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        h2 {
+            color: #bb1926;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eaeaea;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: #bb1926;
+            margin: 15px 0 10px;
+        }
+        
+        .carrera-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #bb1926;
+        }
+        
+        .carrera-icon {
+            font-size: 3rem;
+            color: #bb1926;
+            margin-right: 20px;
+        }
+        
+        .carrera-info {
+            flex: 1;
+        }
+        
+        .especialidades {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .especialidad {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .habilidades {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .habilidad {
+            text-align: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .habilidad:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .habilidad i {
+            font-size: 2.5rem;
+            color: #bb1926;
+            margin-bottom: 15px;
+        }
+        
+        .beneficios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .beneficio {
+            text-align: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .beneficio:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .beneficio i {
+            font-size: 2.5rem;
+            color: #bb1926;
+            margin-bottom: 15px;
+        }
+        
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .imagen-galeria {
+            border-radius: 8px;
+            overflow: hidden;
+            height: 200px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .imagen-galeria:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .imagen-galeria img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #bb1926, #bb1926);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+        
+        .btn-volver {
+            display: inline-block;
+            background-color: #bb1926;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .btn-volver:hover {
+            background-color: #bb1926;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 5px 0;
+            }
+            
+            .carrera-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .carrera-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .galeria {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo">
+                <i class="fas fa-school"></i>
+            </div>
+            <div>
+                <h1>Instituto Católico Karol Wojtyla</h1>
+                <p class="subtitle">Salud</p>
+            </div>
+        </div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="index.html"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a href="#descripcion"><i class="fas fa-info-circle"></i> Descripción</a></li>
+            <li><a href="#especialidades"><i class="fas fa-stethoscope"></i> Especialidades</a></li>
+            <li><a href="#habilidades"><i class="fas fa-user-md"></i> Habilidades</a></li>
+            <li><a href="#galeria"><i class="fas fa-images"></i> Galería</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <section class="section">
+            <div class="carrera-header">
+                <div class="carrera-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="carrera-info">
+                    <h2>Salud</h2>
+                    <p>Formación en áreas relacionadas con ciencias de la salud, preparando para carreras médicas, paramédicas y de investigación en el sector salud.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="descripcion" class="section">
+            <h2>Descripción de la Carrera</h2>
+            <p>La carrera de Salud en el Instituto Católico Karol Wojtyla forma profesionales comprometidos con el bienestar humano y la atención sanitaria. Nuestros estudiantes adquieren conocimientos científicos sólidos y desarrollan habilidades prácticas para desempeñarse en el sector salud con vocación de servicio.</p>
+            
+            <p>Nuestro programa se enfoca en:</p>
+            <ul>
+                <li>Fundamentos de anatomía, fisiología y bioquímica</li>
+                <li>Procedimientos de primeros auxilios y emergencias</li>
+                <li>Salud pública y comunitaria</li>
+                <li>Ética médica y valores cristianos</li>
+                <li>Preparación para estudios superiores en salud</li>
+            </ul>
+        </section>
+        
+        <section id="especialidades" class="section">
+            <h2>Áreas de Especialización</h2>
+            <p>Nuestros estudiantes se preparan para diversas áreas del sector salud:</p>
+            
+            <div class="especialidades">
+                <div class="especialidad">
+                    <h3><i class="fas fa-user-md"></i> Medicina General</h3>
+                    <p>Fundamentos de diagnóstico, tratamiento y prevención de enfermedades. Preparación para estudios de medicina.</p>
+                </div>
+                <div class="especialidad">
+                    <h3><i class="fas fa-procedures"></i> Enfermería</h3>
+                    <p>Cuidado integral del paciente, administración de medicamentos y procedimientos de enfermería básicos.</p>
+                </div>
+                <div class="especialidad">
+                    <h3><i class="fas fa-teeth"></i> Odontología</h3>
+                    <p>Conocimientos básicos de salud bucal, prevención de enfermedades dentales y cuidado oral.</p>
+                </div>
+                <div class="especialidad">
+                    <h3><i class="fas fa-microscope"></i> Laboratorio Clínico</h3>
+                    <p>Técnicas de análisis clínicos, manejo de muestras biológicas y procedimientos de laboratorio.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="habilidades" class="section">
+            <h2>Habilidades que Desarrollamos</h2>
+            <p>Nuestros estudiantes adquieren competencias esenciales para el sector salud:</p>
+            
+            <div class="habilidades">
+                <div class="habilidad">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h3>Atención al Paciente</h3>
+                    <p>Habilidades de comunicación y empatía en la atención sanitaria</p>
+                </div>
+                <div class="habilidad">
+                    <i class="fas fa-vial"></i>
+                    <h3>Procedimientos Clínicos</h3>
+                    <p>Técnicas básicas de examen físico y procedimientos sanitarios</p>
+                </div>
+                <div class="habilidad">
+                    <i class="fas fa-syringe"></i>
+                    <h3>Primeros Auxilios</h3>
+                    <p>Manejo de emergencias y atención prehospitalaria</p>
+                </div>
+                <div class="habilidad">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h3>Documentación Médica</h3>
+                    <p>Registro y manejo de información clínica</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="beneficios" class="section">
+            <h2>Beneficios de Estudiar Salud</h2>
+            <div class="beneficios">
+                <div class="beneficio">
+                    <i class="fas fa-heart"></i>
+                    <h3>VOCACIÓN DE SERVICIO</h3>
+                    <p>Oportunidad de ayudar a otros y mejorar la calidad de vida</p>
+                </div>
+                <div class="beneficio">
+                    <i class="fas fa-briefcase-medical"></i>
+                    <h3>ESTABILIDAD LABORAL</h3>
+                    <p>El sector salud siempre requiere profesionales calificados</p>
+                </div>
+                <div class="beneficio">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>CONTINUIDAD ACADÉMICA</h3>
+                    <p>Excelente preparación para estudios universitarios en salud</p>
+                </div>
+                <div class="beneficio">
+                    <i class="fas fa-handshake"></i>
+                    <h3>TRABAJO EN EQUIPO</h3>
+                    <p>Desarrollo de habilidades de colaboración multidisciplinaria</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="galeria" class="section">
+            <h2>Galería - Salud</h2>
+            <p>Conoce nuestras instalaciones y actividades prácticas:</p>
+            
+            <div class="galeria">
+                <div class="imagen-galeria">
+                    <img src="salud.jpg" alt="Laboratorio de ciencias">
+                </div>
+                <div class="imagen-galeria
+                 
+                     <img src="salud.jpg" alt="Laboratorio de ciencias">
+                <div class="imagen-galeria">
+                    <img src="salud3.jpg" alt="Laboratorio de ciencias">
+                </div>
+                <div class="imagen-galeria
